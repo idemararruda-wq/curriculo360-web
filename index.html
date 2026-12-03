@@ -9,7 +9,19 @@
 </style><link rel="stylesheet" href="workspace.css"></head><body>
 <div id="auth" class="auth-layout"><section class="auth-brand"><div class="brand-lockup"><div class="logo">✦</div><span>currículo<span class="brand-accent">360</span><small>GESTÃO DE CURRÍCULOS</small></span></div><div class="auth-hero"><div class="eyebrow"><span class="pulse-dot"></span> SEU NOVO CENTRO DE RECRUTAMENTO</div><h1>Talentos certos.<br><em>Nas regiões certas.</em></h1><p>Importe currículos, encontre profissionais por localização e profissão e mantenha sua operação de recrutamento organizada.</p><div class="auth-features"><span>✓ Importação inteligente</span><span>✓ Gestão por região</span><span>✓ Acesso protegido</span></div></div><div class="auth-footer">Organização para quem conecta pessoas a oportunidades.</div></section>
 <section class="auth-panel"><div class="auth-card"><div class="overline">ACESSO AO SISTEMA</div><h2 id="authTitle">Bem-vindo de volta</h2><p id="authSubtitle">Entre com suas credenciais para continuar.</p>
-<form id="authForm"><div id="nameWrap" class="field hidden"><label>Nome completo</label><input id="authName" autocomplete="name" placeholder="Seu nome completo"></div><div class="field"><label>E-mail profissional</label><input id="authEmail" type="email" autocomplete="email" required placeholder="voce@agencia.com.br"></div><div class="field"><label>Senha</label><input id="authPassword" type="password" autocomplete="current-password" minlength="8" required placeholder="Sua senha"></div><div id="authError" class="form-error hidden" role="status"></div><button class="btn primary wide" type="submit"><span id="submitText">Entrar na plataforma</span><span>→</span></button></form><div class="auth-alt"><button id="toggleSignup" type="button" class="link-button">Criar minha conta online</button></div><div class="auth-caption">♢ Seus dados ficam protegidos na nuvem. Acesso aos currículos somente para usuários autorizados.</div></div></section></div>
+<form id="authForm"><div id="nameWrap" class="field hidden"><label>Nome completo</label><input id="authName" autocomplete="name" placeholder="Seu nome completo"></div><div class="field"><label>E-mail profissional</label><input id="authEmail" type="email" autocomplete="email" required placeholder="voce@agencia.com.br"></div><div class="field"><label>Senha</label><input id="authPassword" type="password" autocomplete="current-password" minlength="8" required placeholder="Sua senha"></div><div id="authError" class="form-error hidden" role="status"></div><button class="btn primary wide" type="submit"><span id="submitText">Entrar na plataforma</span><span>→</span></button></form><div id="recoveryLink" class="auth-alt"><button type="button" class="link-button" id="forgotPassword">Esqueci minha senha</button></div>
+<form id="recoveryForm" class="hidden">
+<div class="field"><label for="recoveryEmail">E-mail da sua conta</label><input id="recoveryEmail" type="email" autocomplete="email" required></div>
+<button type="submit" class="btn primary wide">Enviar link de recuperação</button>
+<p id="recoveryStatus" role="status"></p>
+<button type="button" class="link-button" id="backToLogin">Voltar ao login</button>
+</form>
+<form id="newPasswordForm" class="hidden">
+<div class="field"><label for="newPassword">Nova senha (mínimo de 8 caracteres)</label><input id="newPassword" type="password" autocomplete="new-password" minlength="8" required></div>
+<div class="field"><label for="confirmPassword">Confirme a nova senha</label><input id="confirmPassword" type="password" autocomplete="new-password" minlength="8" required></div>
+<button type="submit" class="btn primary wide">Salvar nova senha</button>
+<p id="passwordStatus" role="status"></p>
+</form><div class="auth-alt"><button id="toggleSignup" type="button" class="link-button">Criar minha conta online</button></div><div class="auth-caption">♢ Seus dados ficam protegidos na nuvem. Acesso aos currículos somente para usuários autorizados.</div></div></section></div>
 <div id="app" class="workspace hidden"><aside class="sidebar"><div class="sidebar-brand"><div class="logo">✦</div><span>currículo<span class="brand-accent">360</span><small>GESTÃO DE CURRÍCULOS</small></span></div><div class="sidebar-section-title">ESPAÇO DE TRABALHO</div><nav class="navigation"><button class="nav-link active" data-view="dashboard">▦　Visão geral</button><button class="nav-link" data-view="jobs">▣　Vagas e inscrições</button><button class="nav-link" data-view="resumes">▤　Banco de currículos</button><button class="nav-link" data-view="team">♙　Equipe e acessos</button><button class="nav-link" data-view="help">?　Central de Ajuda</button><button class="nav-link" data-view="training">▷　Treinamento em vídeo</button></nav><div class="identity"><div><strong id="sidebarName">Recrutador</strong><small>Currículo360 online</small></div><button id="logoutBtn" class="logout">Sair</button></div></aside>
 <main class="main"><header class="topbar"><div class="workspace-location"><button id="workspaceBack" class="btn-small back-button hidden" type="button"><span aria-hidden="true">←</span> Voltar</button><div class="breadcrumbs"><strong id="breadcrumb">Visão geral</strong></div></div><button id="topImport" class="btn primary" type="button">＋ Importar currículos</button></header><div class="main-content">
 <section id="dashboardView" class="view"><div class="section-head"><div><div class="eyebrow">PANORAMA DA OPERAÇÃO</div><h1 id="greetingName">Bem-vindo!</h1><p>Seus talentos, regiões e oportunidades em um só lugar.</p></div></div><aside class="dashboard-message" aria-label="Mensagem do dia"><p id="dailyMessage">Seu trabalho abre portas. Que seu dia tenha boas conversas e novos avanços.</p></aside><button type="button" id="productivityShortcut" class="btn outline" hidden>Produtividade da equipe <span id="productivityBrief"></span></button><div id="productivityPreview" class="productivity-preview" hidden></div><div class="stats-grid"><article class="stat-card"><div class="stat-top">Total de candidatos</div><div class="stat-number" id="statTotal">0</div><div class="stat-bottom">Profissionais cadastrados</div></article><article class="stat-card"><div class="stat-top">Vagas abertas</div><div class="stat-number" id="statJobs">0</div><div class="stat-bottom">Oportunidades ativas</div></article><article class="stat-card"><div class="stat-top">Aguardando triagem</div><div class="stat-number" id="statReview">0</div><div class="stat-bottom">Novas candidaturas recebidas</div></article></div>
@@ -172,6 +184,9 @@ import './curriculos-plus.js';
 import './gestao-plus.js';
 import './lixeira-plus.js';
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0/+esm';
+const recoveryParams=new URLSearchParams(location.hash.slice(1));
+const recoveryUrl=recoveryParams.get('type')==='recovery';
+let recoveryReady=false;
 const db=createClient('https://rqbmcnczfnfabsgiuvcs.supabase.co','sb_publishable_BrHgJVI8ooHwbV5rbqYVxg_6vRmOzjz');
 const productivity=setupProductivity(db,openProductivity);
 const E=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -205,6 +220,56 @@ E('workspaceBack').onclick=()=>{
 };
 function loginScreen(msg=''){productivity.stop();uid=null;clearInterval(timer);if(realtime){db.removeChannel(realtime);realtime=null;}E('app').classList.add('hidden');E('auth').classList.remove('hidden');error(msg)}
 async function authorize(user,{showWelcome=false}={}){const {data:r,error:e}=await db.from('recruiters').select('full_name,enabled,role').eq('user_id',user.id).maybeSingle();if(e||!r?.enabled){await db.auth.signOut();loginScreen('Conta online criada, mas ainda não autorizada para acessar os currículos. Solicite a liberação ao administrador.');return}uid=user.id;userName=r.full_name||'recrutador';E('sidebarName').textContent=userName;const greeting=dailyGreeting(r.full_name);E('greetingName').textContent=greeting.title;E('dailyMessage').textContent=greeting.message;E('welcomeTitle').textContent=greeting.title;E('welcomeMessage').textContent=greeting.message;E('auth').classList.add('hidden');E('app').classList.remove('hidden');viewHistory.length=0;currentView=null;view('dashboard');productivity.start(uid,r.role);if(showWelcome&&!E('welcomeDialog').open)E('welcomeDialog').showModal();await refresh();if(!realtime){realtime=db.channel('c360-live').on('postgres_changes',{event:'*',schema:'public',table:'applications'},refresh).subscribe()}clearInterval(timer);timer=setInterval(()=>{if(!document.hidden)refresh()},15000)}
+function recoveryView(mode){
+  const normal=mode==='login';
+  E('authForm').classList.toggle('hidden',!normal);
+  E('toggleSignup').closest('.auth-alt')?.classList.toggle('hidden',!normal);
+  E('recoveryLink').classList.toggle('hidden',!normal);
+  E('recoveryForm').classList.toggle('hidden',mode!=='request');
+  E('newPasswordForm').classList.toggle('hidden',mode!=='update');
+  E('authTitle').textContent=normal?(signup?'Crie sua conta online':'Bem-vindo de volta'):mode==='update'?'Crie uma nova senha':'Recupere seu acesso';
+  E('authSubtitle').textContent=normal?(signup?'O administrador precisa autorizar o acesso após o cadastro.':'Entre com suas credenciais para continuar.'):mode==='update'?'Escolha a nova senha da sua conta.':'Enviaremos um link para o e-mail cadastrado.';
+}
+db.auth.onAuthStateChange(event=>{
+  if(event==='PASSWORD_RECOVERY'){
+    recoveryReady=true;
+    recoveryView('update');
+  }
+});
+E('forgotPassword').onclick=()=>{
+  E('recoveryEmail').value=E('authEmail').value.trim();
+  E('recoveryStatus').textContent='';
+  recoveryView('request');
+  E('recoveryEmail').focus();
+};
+E('backToLogin').onclick=()=>recoveryView('login');
+E('recoveryForm').onsubmit=async event=>{
+  event.preventDefault();
+  const button=event.submitter;
+  button.disabled=true;
+  try{
+    const {error}=await db.auth.resetPasswordForEmail(E('recoveryEmail').value.trim(),{redirectTo:'https://idemararruda-wq.github.io/curriculo360-web/'});
+    E('recoveryStatus').textContent=error?'Não foi possível enviar o link agora. Tente novamente em alguns minutos.':'Se o e-mail estiver cadastrado, você receberá um link para escolher uma nova senha. Confira também o spam.';
+  }finally{button.disabled=false;}
+};
+E('newPasswordForm').onsubmit=async event=>{
+  event.preventDefault();
+  const status=E('passwordStatus');
+  if(!recoveryReady){status.textContent='Solicite um novo link de recuperação.';return;}
+  const password=E('newPassword').value;
+  if(password!==E('confirmPassword').value){status.textContent='As senhas precisam ser iguais.';return;}
+  const button=event.submitter;
+  button.disabled=true;
+  try{
+    const result=await db.auth.updateUser({password});
+    if(result.error){status.textContent='Não foi possível salvar. Escolha outra senha ou solicite um novo link.';return;}
+    recoveryReady=false;
+    event.target.reset();
+    await db.auth.signOut({scope:'local'});
+    recoveryView('login');
+    error('Senha atualizada. Entre com sua nova senha.');
+  }finally{button.disabled=false;}
+};
 E('toggleSignup').onclick=()=>{signup=!signup;E('nameWrap').classList.toggle('hidden',!signup);E('authName').required=signup;E('authTitle').textContent=signup?'Crie sua conta online':'Bem-vindo de volta';E('authSubtitle').textContent=signup?'O administrador precisa autorizar o acesso após o cadastro.':'Entre com suas credenciais para continuar.';E('submitText').textContent=signup?'Criar minha conta':'Entrar na plataforma';E('toggleSignup').textContent=signup?'Já tenho conta':'Criar minha conta online';error('')};
 E('authForm').onsubmit=async ev=>{ev.preventDefault();error('');const email=E('authEmail').value,password=E('authPassword').value;if(signup){const {data,error:errorSignup}=await db.auth.signUp({email,password,options:{data:{full_name:E('authName').value},emailRedirectTo:'https://idemararruda-wq.github.io/curriculo360-web/'}});if(errorSignup){error(errorSignup.message);return}if(data.session){await db.auth.signOut()}error('Cadastro solicitado. Confirme seu e-mail, se receber uma mensagem, e aguarde a autorização do administrador. Sua senha do sistema antigo não foi transferida.');return}const {data,error:errorLogin}=await db.auth.signInWithPassword({email,password});if(errorLogin){error(errorLogin.message==='Invalid login credentials'?'Essa conta ainda não existe no Supabase ou a senha é diferente. Clique em “Criar minha conta online”.':errorLogin.message);return}await authorize(data.user,{showWelcome:true})};
 E('logoutBtn').onclick=async()=>{await db.auth.signOut();loginScreen('Sessão encerrada.')};
@@ -300,5 +365,7 @@ E('trainingView').addEventListener('click',event=>{
   trainingPlayer.showModal();
 });
 trainingPlayer.addEventListener('close',()=>E('trainingFrame').replaceChildren());
-const {data}=await db.auth.getUser();if(data.user)await authorize(data.user);
+const {data}=await db.auth.getUser();if(recoveryUrl||recoveryReady){
+  if(!recoveryReady){recoveryView('request');E('recoveryStatus').textContent='O link não pôde ser validado. Solicite outro e-mail de recuperação.';}
+}else if(data.user)await authorize(data.user);
 </script></body></html>
